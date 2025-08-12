@@ -1,0 +1,58 @@
+"use client";
+
+import logo from "@/assets/beacon-hill-logo.png";
+import { Button } from "@/components/ui/button";
+import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+const navigationItems = [
+  { name: "HOME", href: "/" },
+  { name: "ABOUT", href: "/about" },
+  { name: "SERVICE", href: "/service" },
+  { name: "HOSPITAL", href: "/hospital" },
+  { name: "SHOP", href: "/shop" },
+  { name: "CONTACT", href: "/contact" },
+];
+
+export default function Header() {
+  const pathname = usePathname();
+
+  return (
+    <header className="bg-white shadow-sm">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-16">
+          {/* Logo */}
+          <Image src={logo} alt="Logo" className="w-48" />
+
+          {/* Navigation */}
+          <nav className="hidden md:flex items-center space-x-8">
+            {navigationItems.map((item) => {
+              const isActive =
+                pathname === item.href || pathname.startsWith(`${item.href}/`);
+
+              return (
+                <Link
+                  key={item.name}
+                  href={item.href}
+                  className={`text-sm font-medium transition-colors pb-1 border-b-2 ${
+                    isActive
+                      ? "text-green-500 border-green-500"
+                      : "text-blue-600 border-transparent hover:text-green-500 hover:border-green-500"
+                  }`}
+                >
+                  {item.name}
+                </Link>
+              );
+            })}
+          </nav>
+
+          {/* Login Button */}
+          <Button className="bg-green-500 hover:bg-green-600 text-white px-6 py-2 rounded-full">
+            Login
+          </Button>
+        </div>
+      </div>
+    </header>
+  );
+}
